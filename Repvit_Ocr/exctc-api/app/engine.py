@@ -54,6 +54,7 @@ class OCREngine:
     def __init__(self, cfg: Settings):
         self.cfg = cfg
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        
         torch.set_num_threads(int(os.getenv("TORCH_THREADS", max(1, (os.cpu_count() or 2) // 2))))
         if Path(cfg.model_path).is_file():
             model, self.id2ch, self.info = _build_from_checkpoint(cfg.model_path, cfg, self.device)
